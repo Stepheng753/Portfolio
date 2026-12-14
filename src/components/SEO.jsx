@@ -1,7 +1,7 @@
 import React from "react";
 
 export function SEO({ title, description, image, url, type }) {
-    const defaultTitle = "Stephen Giang — AI Engineer";
+    const defaultTitle = "Stephen Giang";
     const defaultDescription =
         "Stephen Giang — AI Engineer building sleek, flexible AI software with clean architecture and automated CI/CD. Portfolio showcasing AI engineering and full-stack development.";
     const defaultImage = "https://stepheng753.com/profile_pic.jpg";
