@@ -47,23 +47,27 @@ function App() {
                 textBlend
             >
                 {/* About section rendered as hero children (appears after scroll expansion) */}
-                <div id="about" className="max-w-4xl mx-auto scroll-mt-20">
+                <div id="about" className="max-w-3xl mx-auto scroll-mt-20">
+                    <SectionHeading label="About Me" title="What I Do" />
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <p className="text-xs font-mono uppercase tracking-[4px] text-primary mb-4">About Me</p>
-                        <p className="text-lg md:text-xl leading-relaxed text-foreground font-light">
-                            Hello, I am an <strong className="font-medium text-primary">AI Engineer</strong>, and I love building things that make people's work easier. Maybe
-                            you have a system that could be smarter, or a task you are tired of doing by hand every week.
-                            That is where I come in. I add AI to the tools you already rely on, connecting language models
-                            to your data and workflows so they are actually useful. I automate the repetitive steps, so
-                            your time goes to the work that matters. When you need something new, I build it quickly, with
-                            security in mind from the start. Underneath, I care about the details: a clean architecture,
-                            automated testing, and CI/CD pipelines that make every update smooth. The result is software
-                            that feels simple to use, stays reliable, and can grow right alongside you.
+                        <p className="text-lg md:text-xl leading-relaxed text-foreground font-light text-justify [text-align-last:center]">
+                            Hello, I am an <strong className="font-medium text-primary">AI Engineer</strong>, and I love building things that make people's work
+                            easier. Maybe you have a system that could be smarter, or a task you
+                            are tired of doing by hand every week.
+                            That is where I come in. I add AI to the tools you already rely on,
+                            connecting language models to your data and workflows so they are
+                            actually useful. I automate the repetitive steps, so your time goes
+                            to the work that matters. When you need something new, I build it
+                            quickly, with security in mind from the start.
+                            Underneath, I care about the details: a clean architecture,
+                            automated testing, and CI/CD pipelines that make every update
+                            smooth. The result is software that feels simple to use, stays
+                            reliable, and can grow right alongside you.
                         </p>
                     </motion.div>
                 </div>
