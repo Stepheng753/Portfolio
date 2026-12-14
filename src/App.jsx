@@ -11,6 +11,9 @@ import { SEO } from "./components/SEO";
 
 import madisonlegalImg from "./assets/madisonlegal.png";
 import crossroadsImg from "./assets/crossroads.png";
+import lmsImg from "./assets/lms.webp";
+import aiuImg from "./assets/aiu.webp";
+import fablefestImg from "./assets/fablefest.webp";
 
 function SectionHeading({ label, title }) {
     return (
@@ -37,7 +40,8 @@ function App() {
             <ScrollExpandHero
                 mediaType="video"
                 mediaSrc="/bgvideo.mp4"
-                bgImageSrc="/your-name.jpeg"
+                posterSrc="/your-name.webp"
+                bgImageSrc="/your-name.webp"
                 title="Stephen Giang"
                 scrollToExpand="Welcome to my Portfolio"
                 textBlend
@@ -52,29 +56,14 @@ function App() {
                     >
                         <p className="text-xs font-mono uppercase tracking-[4px] text-primary mb-4">About Me</p>
                         <p className="text-lg md:text-xl leading-relaxed text-foreground font-light">
-                            Hello, I am a Software Engineer, the founder of{" "}
-                            <a
-                                href="https://madisonlegal.ai/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-primary font-medium hover:underline"
-                            >
-                                MadisonLegal.ai
-                            </a>
-                            , and a dedicated private educator at{" "}
-                            <a
-                                href="https://www.crossroadstutoring.com/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-primary font-medium hover:underline"
-                            >
-                                Crossroads Tutoring
-                            </a>
-                            . With a foundation in Applied Mathematics and Computational Science, my expertise lies at
-                            the intersection of complex algorithmic logic and highly practical, automated solutions.
-                            Whether I am engineering enterprise-grade software, designing n8n automation pipelines for
-                            law firms, or breaking down advanced physics and calculus for my students, I am driven by a
-                            singular focus: building robust systems that optimize how we work and learn.
+                            Hello, I am an AI Engineer, and I love building things that make people's work easier. Maybe
+                            you have a system that could be smarter, or a task you are tired of doing by hand every week.
+                            That is where I come in. I add AI to the tools you already rely on, connecting language models
+                            to your data and workflows so they are actually useful. I automate the repetitive steps, so
+                            your time goes to the work that matters. When you need something new, I build it quickly, with
+                            security in mind from the start. Underneath, I care about the details: a clean architecture,
+                            automated testing, and CI/CD pipelines that make every update smooth. The result is software
+                            that feels simple to use, stays reliable, and can grow right alongside you.
                         </p>
                     </motion.div>
                 </div>
@@ -89,20 +78,41 @@ function App() {
             {/* ===== COMPANIES ===== */}
             <section id="companies" className="py-20 bg-muted/20">
                 <SectionHeading label="Companies" title="What I've Built" />
-                <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 justify-items-center">
+                <div className="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-8">
                     <CompanyCard
-                        title="MadisonLegal.ai"
-                        excerpt="Optimized AI workflows to automate repetitive tasks such as document processing, case research, and client communications for law firms. Engineered enterprise-grade legal technology solutions powered by custom n8n pipelines and intelligent document analysis."
-                        image={madisonlegalImg}
-                        link="https://madisonlegal.ai/"
-                        tags={["AI", "Legal Tech"]}
+                        title="AIU"
+                        excerpt="A real-time AI voice interviewer that records, transcribes and archives a person's knowledge and stories, building the foundation for a personalized AI model."
+                        image={aiuImg}
+                        link="https://aiu.stepheng753.com/"
+                        tags={["AI", "Voice"]}
+                    />
+                    <CompanyCard
+                        title="CrossRoads LMS"
+                        excerpt="A self-paced learning platform with guided tracks in software engineering and personal finance, featuring short lessons, quizzes, exercises and progress tracking."
+                        image={lmsImg}
+                        link="https://lms.crossroadstutoring.com/"
+                        tags={["Education", "React"]}
                     />
                     <CompanyCard
                         title="Crossroads Tutoring"
-                        excerpt="Directed all operations and mentored a team of tutors since 2018 while providing personalized instruction in Mathematics, Physics, Computer Science, and Chemistry. Developed a custom automated invoicing system using n8n and Twilio, and implemented a proprietary pipeline for AI-generated homework and study guides."
+                        excerpt="A tutoring business I have run since 2018, mentoring tutors and teaching math, physics, computer science and chemistry, with automated invoicing and AI homework."
                         image={crossroadsImg}
                         link="https://www.crossroadstutoring.com/"
                         tags={["Education", "Automation"]}
+                    />
+                    <CompanyCard
+                        title="FableFest"
+                        excerpt="A chat-driven AI video studio that turns a story into images, animated shots and a finished cut, with an asset manager and a node-based canvas."
+                        image={fablefestImg}
+                        link="https://fablefest.stepheng753.com/"
+                        tags={["AI", "Video"]}
+                    />
+                    <CompanyCard
+                        title="MadisonLegal.ai"
+                        excerpt="AI workflows for law firms that automate document processing, case research and client communications, with custom pipelines and intelligent document analysis."
+                        image={madisonlegalImg}
+                        link="https://madisonlegal.ai/"
+                        tags={["AI", "Legal Tech"]}
                     />
                 </div>
             </section>

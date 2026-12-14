@@ -16,7 +16,7 @@ export default function CompanyCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className={cn('w-full max-w-[480px]', className)}
+      className={cn('w-full max-w-[480px] md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]', className)}
     >
       <div className="group relative h-full overflow-hidden rounded-2xl border border-border/50 bg-card/30 backdrop-blur-md transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10">
         {/* Image */}
@@ -26,13 +26,12 @@ export default function CompanyCard({
             alt={title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40" />
 
           <div className="absolute bottom-3 left-3 flex gap-2">
             {tags.map((tag, index) => (
               <span
                 key={index}
-                className="rounded-full bg-background/50 backdrop-blur-sm px-3 py-1 text-xs font-medium text-foreground"
+                className="rounded-full bg-background/90 border border-border shadow-md backdrop-blur-sm px-3 py-1 text-xs font-medium text-foreground"
               >
                 {tag}
               </span>

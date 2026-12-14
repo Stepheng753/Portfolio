@@ -1,9 +1,9 @@
 import React from "react";
 
 export function SEO({ title, description, image, url, type }) {
-    const defaultTitle = "Stephen Giang — Software Engineer";
+    const defaultTitle = "Stephen Giang — AI Engineer";
     const defaultDescription =
-        "Stephen Giang — Software Engineer, founder of MadisonLegal.ai, and dedicated private educator. Portfolio showcasing expertise in full-stack development, AI automation, and education.";
+        "Stephen Giang — AI Engineer building sleek, flexible AI software with clean architecture and automated CI/CD. Portfolio showcasing AI engineering and full-stack development.";
     const defaultImage = "https://stepheng753.com/profile_pic.jpg";
     const defaultUrl = "https://stepheng753.com";
     const defaultType = "website";

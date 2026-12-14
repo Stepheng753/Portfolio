@@ -121,6 +121,7 @@ const ScrollExpandHero = ({
             <img
               src={bgImageSrc}
               alt="Background"
+              fetchPriority="high"
               className="w-screen h-screen object-cover object-center"
             />
             <div className="absolute inset-0 bg-black/10" />
