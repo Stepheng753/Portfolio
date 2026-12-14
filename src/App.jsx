@@ -56,7 +56,7 @@ function App() {
                     >
                         <p className="text-xs font-mono uppercase tracking-[4px] text-primary mb-4">About Me</p>
                         <p className="text-lg md:text-xl leading-relaxed text-foreground font-light">
-                            Hello, I am an AI Engineer, and I love building things that make people's work easier. Maybe
+                            Hello, I am an <strong className="font-medium text-primary">AI Engineer</strong>, and I love building things that make people's work easier. Maybe
                             you have a system that could be smarter, or a task you are tired of doing by hand every week.
                             That is where I come in. I add AI to the tools you already rely on, connecting language models
                             to your data and workflows so they are actually useful. I automate the repetitive steps, so
