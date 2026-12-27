@@ -7,7 +7,6 @@ import TechStack from "./components/TechStack";
 import PersonalSection from "./components/PersonalSection";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { SEO } from "./components/SEO";
 
 import madisonlegalImg from "./assets/madisonlegal.png";
 import crossroadsImg from "./assets/crossroads.png";
@@ -33,7 +32,6 @@ function SectionHeading({ label, title }) {
 function App() {
     return (
         <div className="min-h-screen bg-background text-foreground">
-            <SEO />
             <Navbar />
 
             {/* ===== HERO ===== */}

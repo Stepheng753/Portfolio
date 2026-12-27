@@ -1,0 +1,24 @@
+# Stephen Giang
+
+> AI Engineer who adds AI to existing tools, automates repetitive work and builds new software with security, clean architecture and CI/CD in mind.
+
+## Experience
+
+- American Specialty Health (May 2025 to present): test automation in C# .NET and Playwright.
+- General Atomics (January 2022 to April 2024): C and C++ flight simulation components.
+- Tramigo (January 2021 to January 2022): React Native and Django application development.
+
+## Built
+
+- [AIU](https://aiu.stepheng753.com/): real-time AI voice interviewer.
+- [CrossRoads LMS](https://lms.crossroadstutoring.com/): self-paced learning platform.
+- [CrossRoads Tutoring](https://www.crossroadstutoring.com/): tutoring business run since 2018.
+- [FableFest](https://fablefest.stepheng753.com/): chat-driven AI video studio.
+- [MadisonLegal.ai](https://madisonlegal.ai/): AI workflows for law firms.
+
+## Profiles
+
+- Contact: https://stepheng753.com/#contact
+- LinkedIn: https://www.linkedin.com/in/stepheng753/
+- GitHub: https://github.com/Stepheng753
+- Resume: https://stepheng753.com/resume.pdf

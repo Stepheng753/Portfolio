@@ -7,3 +7,9 @@
   RewriteCond %{REQUEST_FILENAME} !-l
   RewriteRule . /index.html [L]
 </IfModule>
+# Keep the transcript out of search results (it is still downloadable from the site)
+<IfModule mod_headers.c>
+  <Files "transcript.pdf">
+    Header set X-Robots-Tag "noindex"
+  </Files>
+</IfModule>

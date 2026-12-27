@@ -17,7 +17,7 @@
             content="Stephen Giang, Software Engineer, Full-Stack Developer, AI Automation, MadisonLegal, Crossroads Tutoring, React, Node.js, Python, Portfolio"
         />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://stepheng753.com" />
+        <link rel="canonical" href="https://stepheng753.com/" />
         <meta name="theme-color" content="#7c3aed" />
 
         <!-- Open Graph / Facebook / LinkedIn -->
@@ -46,35 +46,89 @@
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
-                "@type": "Person",
-                "name": "Stephen Giang",
-                "url": "https://stepheng753.com",
-                "jobTitle": "AI Engineer",
-                "description": "AI Engineer building sleek, flexible AI software with clean architecture and automated CI/CD.",
-                "sameAs": [
-                    "https://github.com/stepheng753",
-                    "https://www.linkedin.com/in/stepheng753",
-                    "https://madisonlegal.ai",
-                    "https://www.crossroadstutoring.com"
-                ],
-                "knowsAbout": [
-                    "Full-Stack Development",
-                    "AI Automation",
-                    "React",
-                    "Node.js",
-                    "Python",
-                    "Applied Mathematics"
-                ],
-                "worksFor": [
+                "@graph": [
                     {
-                        "@type": "Organization",
-                        "name": "MadisonLegal.ai",
-                        "url": "https://madisonlegal.ai"
+                        "@type": "ProfilePage",
+                        "url": "https://stepheng753.com/",
+                        "name": "Stephen Giang",
+                        "mainEntity": {
+                            "@id": "https://stepheng753.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://stepheng753.com/#person",
+                        "name": "Stephen Giang",
+                        "url": "https://stepheng753.com/",
+                        "image": "https://stepheng753.com/profile_pic.jpg",
+                        "jobTitle": "AI Engineer",
+                        "description": "AI Engineer building sleek, flexible AI software with clean architecture and automated CI/CD.",
+                        "sameAs": [
+                            "https://github.com/Stepheng753",
+                            "https://www.linkedin.com/in/stepheng753/"
+                        ],
+                        "knowsAbout": [
+                            "AI Engineering",
+                            "AI Automation",
+                            "Full-Stack Development",
+                            "Python",
+                            "JavaScript",
+                            "React",
+                            "C#",
+                            ".NET",
+                            "C++",
+                            "Java",
+                            "SQL",
+                            "Test Automation",
+                            "Applied Mathematics"
+                        ],
+                        "worksFor": {
+                            "@type": "Organization",
+                            "name": "American Specialty Health"
+                        }
                     },
                     {
                         "@type": "Organization",
-                        "name": "Crossroads Tutoring",
-                        "url": "https://www.crossroadstutoring.com"
+                        "name": "CrossRoads Tutoring",
+                        "url": "https://www.crossroadstutoring.com/",
+                        "founder": {
+                            "@id": "https://stepheng753.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "MadisonLegal.ai",
+                        "url": "https://madisonlegal.ai/",
+                        "founder": {
+                            "@id": "https://stepheng753.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "AIU",
+                        "url": "https://aiu.stepheng753.com/",
+                        "applicationCategory": "UtilitiesApplication",
+                        "creator": {
+                            "@id": "https://stepheng753.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "CrossRoads LMS",
+                        "url": "https://lms.crossroadstutoring.com/",
+                        "applicationCategory": "EducationalApplication",
+                        "creator": {
+                            "@id": "https://stepheng753.com/#person"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "FableFest",
+                        "url": "https://fablefest.stepheng753.com/",
+                        "applicationCategory": "MultimediaApplication",
+                        "creator": {
+                            "@id": "https://stepheng753.com/#person"
+                        }
                     }
                 ]
             }

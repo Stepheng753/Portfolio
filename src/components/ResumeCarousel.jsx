@@ -110,6 +110,15 @@ export default function ResumeCarousel() {
                 }}
             />
 
+            {/* Every role in the page text, for screen readers and crawlers; the slides show one at a time */}
+            <ul className="sr-only">
+                {slides.map((slide) => (
+                    <li key={slide.title}>
+                        {slide.title} ({slide.date}, {slide.subtitle}): {slide.description}
+                    </li>
+                ))}
+            </ul>
+
             <div className="carousel-inner">
                 <div className="carousel-content">
                     <div className="carousel-content-inner">

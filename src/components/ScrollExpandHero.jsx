@@ -194,9 +194,9 @@ const ScrollExpandHero = ({
                     className="flex flex-col items-center z-10 gap-3 md:gap-6"
                     style={{ transform: `scale(${1 + scrollProgress * 0.2})` }}
                   >
-                    <h2 className="text-5xl md:text-7xl lg:text-[100px] font-extrabold text-white drop-shadow-2xl tracking-tight leading-none font-serif">
+                    <h1 className="text-5xl md:text-7xl lg:text-[100px] font-extrabold text-white drop-shadow-2xl tracking-tight leading-none font-serif">
                       {title}
-                    </h2>
+                    </h1>
 
                     <div className="grid grid-cols-1 grid-rows-1 place-items-center w-full mt-2">
                       {/* The subtitle that fades out */}
