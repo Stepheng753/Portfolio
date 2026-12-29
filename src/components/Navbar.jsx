@@ -11,7 +11,10 @@ const navItems = [
     { id: "contact", label: "Contact" },
 ];
 
+const DEV_URL = "https://dev.stepheng753.com/";
+
 export default function Navbar() {
+    const [isDev, setIsDev] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -19,6 +22,15 @@ export default function Navbar() {
         const handleScroll = () => setIsScrolled(window.scrollY > 50);
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    // Show the Dev link only when logged in on the dev site. This just hides the link;
+    // the dev server does the actual protecting.
+    useEffect(() => {
+        fetch(`${DEV_URL}api/whoami`, { credentials: "include" })
+            .then((res) => res.json())
+            .then((data) => setIsDev(data.authenticated === true))
+            .catch(() => {});
     }, []);
 
     const scrollToSection = (id) => {
@@ -102,6 +114,18 @@ export default function Navbar() {
                             {item.label}
                         </button>
                     ))}
+                    {isDev && (
+                        <a
+                            href={DEV_URL}
+                            className="text-sm font-medium tracking-wide uppercase rounded-md border border-current px-3 py-1 hover:!text-primary transition-colors"
+                            style={{
+                                color: isScrolled ? "var(--color-muted-foreground)" : "#ffffff",
+                                textShadow: isScrolled ? "none" : "0 1px 4px rgba(0,0,0,0.7)",
+                            }}
+                        >
+                            Dev
+                        </a>
+                    )}
                 </div>
 
                 <button
@@ -128,6 +152,14 @@ export default function Navbar() {
                                 {item.label}
                             </button>
                         ))}
+                        {isDev && (
+                            <a
+                                href={DEV_URL}
+                                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors tracking-wide uppercase"
+                            >
+                                Dev
+                            </a>
+                        )}
                     </div>
                 </div>
             )}
