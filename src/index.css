@@ -317,3 +317,15 @@ body {
         margin-right: 0;
     }
 }
+
+/* Dev button hover: a dark ember backdrop so the lightning (drawn by DevBolts) glows on any nav bar */
+.dev-bolt:is(:hover, :focus-visible) {
+    border-color: #ff8a2a;
+    box-shadow: 0 0 10px rgb(255 90 0 / 0.75);
+}
+
+.dev-bolt:is(:hover, :focus-visible) {
+    color: #ffffff !important;
+    text-shadow: 0 0 3px #3a0a00, 0 0 6px #3a0a00 !important;
+    background: radial-gradient(ellipse at center, #7a2200, #260700 85%);
+}

@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
+import DevButton, { DEV_URL } from "./DevButton";
 const profilePic = "/profile_pic.jpg";
 
 const navItems = [
@@ -11,10 +13,13 @@ const navItems = [
     { id: "contact", label: "Contact" },
 ];
 
-const DEV_URL = "https://dev.stepheng753.com/";
+const MotionDiv = motion.div;
+const MotionSpan = motion.span;
 
 export default function Navbar() {
-    const [isDev, setIsDev] = useState(false);
+    // Mocked on in the local dev server, which whoami rejects; always false in the production build
+    const [isDev, setIsDev] = useState(import.meta.env.DEV);
+    const [activeId, setActiveId] = useState(null);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -35,6 +40,7 @@ export default function Navbar() {
 
     const scrollToSection = (id) => {
         setIsMobileMenuOpen(false);
+        setActiveId(id);
 
         const el = document.getElementById(id);
         if (!el) return;
@@ -67,9 +73,10 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
                 <a
                     href="#"
+                    onClick={() => setActiveId(null)}
                     className="group relative flex items-center gap-2 font-serif text-xl font-bold tracking-tight"
                     style={{
-                        color: isScrolled ? "var(--color-primary)" : "#ffffff",
+                        color: isScrolled ? "var(--color-foreground)" : "#ffffff",
                         textShadow: isScrolled ? "none" : "0 1px 4px rgba(0,0,0,0.7)",
                     }}
                 >
@@ -92,41 +99,36 @@ export default function Navbar() {
                     </div>
                 </a>
 
-                <div className="hidden md:flex items-center gap-8">
+                <MotionDiv layoutRoot className="hidden md:flex items-center gap-8">
                     {navItems.map((item) => (
                         <button
                             key={item.id}
                             onClick={() => scrollToSection(item.id)}
-                            className="text-sm font-medium transition-colors tracking-wide uppercase cursor-pointer"
+                            className="relative text-sm font-medium tracking-wide uppercase cursor-pointer border-b-2 border-transparent hover:border-current py-1 transition-colors"
                             style={{
                                 color: isScrolled ? "var(--color-muted-foreground)" : "#ffffff",
                                 textShadow: isScrolled ? "none" : "0 1px 4px rgba(0,0,0,0.7)",
-                            }}
-                            onMouseEnter={(e) => {
-                                e.target.style.color = "var(--color-primary)";
-                                e.target.style.textShadow = "none";
-                            }}
-                            onMouseLeave={(e) => {
-                                e.target.style.color = isScrolled ? "var(--color-muted-foreground)" : "#ffffff";
-                                e.target.style.textShadow = isScrolled ? "none" : "0 1px 4px rgba(0,0,0,0.7)";
                             }}
                         >
                             {item.label}
+                            {activeId === item.id && (
+                                <MotionSpan
+                                    layoutId="nav-underline"
+                                    className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-current"
+                                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                                />
+                            )}
                         </button>
                     ))}
                     {isDev && (
-                        <a
-                            href={DEV_URL}
-                            className="text-sm font-medium tracking-wide uppercase rounded-md border border-current px-3 py-1 hover:!text-primary transition-colors"
+                        <DevButton
                             style={{
                                 color: isScrolled ? "var(--color-muted-foreground)" : "#ffffff",
                                 textShadow: isScrolled ? "none" : "0 1px 4px rgba(0,0,0,0.7)",
                             }}
-                        >
-                            Dev
-                        </a>
+                        />
                     )}
-                </div>
+                </MotionDiv>
 
                 <button
                     className="md:hidden cursor-pointer"
@@ -147,7 +149,9 @@ export default function Navbar() {
                             <button
                                 key={item.id}
                                 onClick={() => scrollToSection(item.id)}
-                                className="text-left text-sm font-medium text-muted-foreground hover:text-primary transition-colors tracking-wide uppercase cursor-pointer"
+                                className={`self-start text-sm font-medium text-muted-foreground tracking-wide uppercase cursor-pointer border-b-2 hover:border-current py-1 transition-colors ${
+                                    activeId === item.id ? "border-current" : "border-transparent"
+                                }`}
                             >
                                 {item.label}
                             </button>
@@ -155,7 +159,7 @@ export default function Navbar() {
                         {isDev && (
                             <a
                                 href={DEV_URL}
-                                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors tracking-wide uppercase"
+                                className="self-start text-sm font-medium text-muted-foreground tracking-wide uppercase border-b-2 border-transparent hover:border-current py-1 transition-colors"
                             >
                                 Dev
                             </a>
