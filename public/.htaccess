@@ -1,12 +1,12 @@
+ErrorDocument 404 /404.html
+
+# One host: send www to the bare domain
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
+  RewriteCond %{HTTP_HOST} ^www\.stepheng753\.com$ [NC]
+  RewriteRule ^(.*)$ https://stepheng753.com/$1 [R=301,L]
 </IfModule>
+
 # Keep the transcript out of search results (it is still downloadable from the site)
 <IfModule mod_headers.c>
   <Files "transcript.pdf">
